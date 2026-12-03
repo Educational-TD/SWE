@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://33k1fu103tyb"]
 
-[ext_resource type="Script" uid="uid://qayhru2o3646" path="res://scripts/main_menu.gd" id="1_l6cm7"]
+[ext_resource type="Script" uid="uid://blkdgnqxgukgn" path="res://scripts/main_menu.gd" id="1_l6cm7"]
 [ext_resource type="PackedScene" uid="uid://dkqvcap8snwrq" path="res://scenes/menu_background/menu_backgound.tscn" id="2_ekxnf"]
 
 [node name="Control" type="Control" unique_id=1764844499]
@@ -39,7 +39,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 180
-theme_override_constants/margin_top = 90
+theme_override_constants/margin_top = 120
 theme_override_constants/margin_right = 180
 theme_override_constants/margin_bottom = 90
 
@@ -50,7 +50,7 @@ layout_mode = 2
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 6
-text = "Game Title"
+text = "Geometry Defense"
 
 [node name="MenuOptions" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=551721352]
 layout_mode = 2
@@ -58,46 +58,43 @@ size_flags_horizontal = 4
 size_flags_vertical = 6
 theme_override_constants/separation = 12
 
-[node name="NewGame" type="Label" parent="MarginContainer/VBoxContainer/MenuOptions" unique_id=1763684282]
+[node name="NewGame" type="Button" parent="MarginContainer/VBoxContainer/MenuOptions" unique_id=2098012073]
+custom_minimum_size = Vector2(95, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 6
 focus_neighbor_top = NodePath("../Credits")
 focus_neighbor_bottom = NodePath("../Settings")
-focus_mode = 2
-mouse_filter = 0
 text = "New Game"
 
-[node name="Settings" type="Label" parent="MarginContainer/VBoxContainer/MenuOptions" unique_id=985029943]
+[node name="Settings" type="Button" parent="MarginContainer/VBoxContainer/MenuOptions" unique_id=630703697]
+custom_minimum_size = Vector2(95, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 6
 focus_neighbor_top = NodePath("../NewGame")
 focus_neighbor_bottom = NodePath("../Scoreboard")
-focus_mode = 2
-mouse_filter = 0
 text = "Settings"
 
-[node name="Scoreboard" type="Label" parent="MarginContainer/VBoxContainer/MenuOptions" unique_id=354645614]
+[node name="Scoreboard" type="Button" parent="MarginContainer/VBoxContainer/MenuOptions" unique_id=1908717697]
+custom_minimum_size = Vector2(95, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 6
 focus_neighbor_top = NodePath("../Settings")
 focus_neighbor_bottom = NodePath("../Credits")
-focus_mode = 2
-mouse_filter = 0
 text = "Scoreboard"
 
-[node name="Credits" type="Label" parent="MarginContainer/VBoxContainer/MenuOptions" unique_id=828897280]
+[node name="Credits" type="Button" parent="MarginContainer/VBoxContainer/MenuOptions" unique_id=1910452856]
+custom_minimum_size = Vector2(95, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 6
 focus_neighbor_top = NodePath("../Scoreboard")
 focus_neighbor_bottom = NodePath("../NewGame")
-focus_mode = 2
-mouse_filter = 0
 text = "Credits"
 
 [connection signal="gui_input" from="MarginContainer/VBoxContainer/MenuOptions/NewGame" to="." method="_on_new_game_gui_input"]
 [connection signal="gui_input" from="MarginContainer/VBoxContainer/MenuOptions/Settings" to="." method="_on_settings_gui_input"]
 [connection signal="gui_input" from="MarginContainer/VBoxContainer/MenuOptions/Credits" to="." method="_on_credits_gui_input"]
+[connection signal="gui_input" from="MarginContainer/VBoxContainer/MenuOptions/Scoreboard" to="." method="_on_scoreboard_gui_input"]
