@@ -12,6 +12,8 @@ const SELECTION_SHADOW_RADIUS = 55
 @export var ExtraInfo: Control
 
 var range: float = 269
+var damage: int = 1
+var fire_rate: int = 10
 
 func _draw() -> void:
 	if is_selected:
